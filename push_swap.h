@@ -6,7 +6,7 @@
 /*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:00:08 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/09 14:53:21 by yuexu            ###   ########.fr       */
+/*   Updated: 2026/12/01 20:27:25 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,5 +37,9 @@ typedef struct s_stack
 
 /* ************************************************************************** */
 /*PRIMITIVE OPERATIONS*/
+void	swap_top_two(t_stack *stack);
+void	push_sec_top_fir(t_stack *sec, t_stack *fir);
+void	rot_stack(t_stack *stack);
+void	reverse_rot_stack(t_stack *stack);
 
 #endif
