@@ -6,7 +6,7 @@
 /*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:41:06 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/09 15:18:00 by yuexu            ###   ########.fr       */
+/*   Updated: 2026/12/11 15:03:23 by yuexu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,11 +22,11 @@ t_node	*create_node(int data)
 	new_node->prev = NULL;
 	return (new_node);
 }
-void init_stack(t_stack *satck)
+void init_stack(t_stack *stack)
 {
-	satck ->top = NULL;
-	satck ->bottom = NULL;
-	satck ->size = 0;
+	stack ->top = NULL;
+	stack ->bottom = NULL;
+	stack ->size = 0;
 }
 void stack_add_back(t_stack *stack, t_node *now)
 {
@@ -37,11 +37,11 @@ void stack_add_back(t_stack *stack, t_node *now)
 	}
 	else
 	{
-		satck -> prev = satck -> bottom;
+		stack -> prev = stack -> bottom;
 		stack -> bottom -> next = now;
 		stack -> bottom = now;
 	}
-	satck -> size++;
+	stack -> size++;
 }
 void set_stack(t_stack *stack, int *nbr, int size)
 {
@@ -52,22 +52,22 @@ void set_stack(t_stack *stack, int *nbr, int size)
 	{
 		t_node *(new) = create_node(nbr[i]);
 		if (!new)
-			return(free_stack(satck), );
+			return(free_stack(stack), );
 		stack_add_back(stack, new);
 		i++;
 	}
 }
-void free_stack(t_stack *satck)
+void free_stack(t_stack *stack)
 {
 	t_node *current;
 	t_node *next;
 
-	current = satck -> top;
+	current = stack -> top;
 	while(current)
 	{
 		next = current -> next;
 		free(current);
 		current = next;
 	}
-	init_stack(satck);
+	init_stack(stack);
 }
