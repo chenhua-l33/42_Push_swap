@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: chenhli <chenhli@learner.42.tech>          +#+  +:+       +#+        */
+/*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:00:08 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/01 14:56:28 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/09 14:53:21 by yuexu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,9 +30,9 @@ typedef struct s_node
 
 typedef struct s_stack
 {
-	struct s_node	*top;
-	struct s_node	*bottom;
-	int				size;
+	t_node	*top;
+	t_node	*bottom;
+	int		size;
 }	t_stack;
 
 /* ************************************************************************** */

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_helper.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: chenhli <chenhli@learner.42.tech>          +#+  +:+       +#+        */
+/*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:41:06 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/01 14:52:23 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/09 15:18:00 by yuexu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,60 @@
 
 t_node	*create_node(int data)
 {
-	t_node *(new_node) = (t_node *)malloc(sizeof(t_node));
+	t_node *(new_node) = malloc(sizeof(t_node));
+	if(!new_node)
+		return(NULL);
 	new_node->data = data;
 	new_node->next = NULL;
 	new_node->prev = NULL;
 	return (new_node);
+}
+void init_stack(t_stack *satck)
+{
+	satck ->top = NULL;
+	satck ->bottom = NULL;
+	satck ->size = 0;
+}
+void stack_add_back(t_stack *stack, t_node *now)
+{
+	if (stack -> top ==NULL)
+	{
+		stack -> top = now;
+		stack -> bottom = now;
+	}
+	else
+	{
+		satck -> prev = satck -> bottom;
+		stack -> bottom -> next = now;
+		stack -> bottom = now;
+	}
+	satck -> size++;
+}
+void set_stack(t_stack *stack, int *nbr, int size)
+{
+	int (i) = 0;
+	init_stack(stack);
+	// incase nbr[i] == 0
+	while(i < size)
+	{
+		t_node *(new) = create_node(nbr[i]);
+		if (!new)
+			return(free_stack(satck), );
+		stack_add_back(stack, new);
+		i++;
+	}
+}
+void free_stack(t_stack *satck)
+{
+	t_node *current;
+	t_node *next;
+
+	current = satck -> top;
+	while(current)
+	{
+		next = current -> next;
+		free(current);
+		current = next;
+	}
+	init_stack(satck);
 }
