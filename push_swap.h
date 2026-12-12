@@ -6,7 +6,7 @@
 /*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:00:08 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/12 16:00:34 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/12 17:10:46 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,9 @@
 /*TYPEDEF*/
 typedef struct s_node
 {
-	int			data;
-	struct Node	*next;
-	struct Node	*prev;
+	int				data;
+	struct s_node	*next;
+	struct s_node	*prev;
 }	t_node;
 
 typedef struct s_stack
@@ -67,5 +67,11 @@ int			ft_range(long int num);
 int			has_dup(int *arr, int count, int val);
 void		error_exit(int *arr);
 int			*input_check(int argc, char **argv, int *size);
+
+/* ************************************************************************** */
+/*ALGO*/
+int			find_min(t_stack *stack, int size);
+void		how_to_rot(int n, t_stack *stack);
+t_stack		*select_sort(int *arr, int size);
 
 #endif
