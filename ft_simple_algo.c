@@ -6,7 +6,7 @@
 /*   By: chenhli <chenhli@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 12:59:39 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/12 17:08:40 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/12 17:12:24 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,6 @@ void	how_to_rot(int n, t_stack *stack)
 	}
 }
 
-// a: to_sort stack, b: sorted stack
 t_stack	*select_sort(int *arr, int size)
 {
 	int	n;
