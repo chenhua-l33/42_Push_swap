@@ -6,7 +6,7 @@
 /*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:41:06 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/12 16:02:01 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/12 21:11:56 by yuexu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ void	stack_add_back(t_stack *stack, t_node *now)
 {
 	if (!stack || !now)
 		return ;
-	if (stack->top)
+	if (!stack->top)
 	{
 		stack->top = now;
 		stack->bottom = now;
@@ -48,7 +48,7 @@ void	stack_add_back(t_stack *stack, t_node *now)
 	stack->size++;
 }
 
-void	set_stack(t_stack *stack, int *nbr, int size)
+t_stack *set_stack(t_stack *stack, int *nbr, int size)
 {
 	int (i) = 0;
 	init_stack(stack);
@@ -58,18 +58,22 @@ void	set_stack(t_stack *stack, int *nbr, int size)
 		if (!new_node)
 		{
 			free_stack(stack);
-			return ;
+			return (NULL);
 		}
 		stack_add_back(stack, new_node);
 		i++;
 	}
+	return(stack);
 }
+
 
 void	free_stack(t_stack *stack)
 {
 	t_node	*current;
 	t_node	*next;
 
+	if (!stack)
+		return ;
 	current = stack->top;
 	while (current)
 	{
