@@ -6,7 +6,7 @@
 /*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:00:08 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/01 20:27:25 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/12 16:00:34 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,11 @@
 
 /* ************************************************************************** */
 /*INCLUDES*/
+# include <unistd.h>
 # include <stdio.h>
 # include <stdlib.h>
 # include <stddef.h>
+# include <limits.h>
 
 /* ************************************************************************** */
 /*TYPEDEF*/
@@ -37,9 +39,33 @@ typedef struct s_stack
 
 /* ************************************************************************** */
 /*PRIMITIVE OPERATIONS*/
-void	swap_top_two(t_stack *stack);
-void	push_sec_top_fir(t_stack *sec, t_stack *fir);
-void	rot_stack(t_stack *stack);
-void	reverse_rot_stack(t_stack *stack);
+void		swap_top_two(t_stack *stack);
+void		push_sec_top_fir(t_stack *sec, t_stack *fir);
+void		rot_stack(t_stack *stack);
+void		reverse_rot_stack(t_stack *stack);
+
+/* ************************************************************************** */
+/*STRING HELPER FUNCTIONS*/
+size_t		ft_strlen(const char *s);
+void		ft_putstr_fd(char *s, int fd);
+
+/* ************************************************************************** */
+/*STACK HELPER OPERATIONS*/
+t_node		*create_node(int data);
+void		init_stack(t_stack *stack);
+void		stack_add_back(t_stack *stack, t_node *now);
+void		set_stack(t_stack *stack, int *nbr, int size);
+void		free_stack(t_stack *stack);
+
+/* ************************************************************************** */
+/*INPUT PARSING*/
+int			ft_number(char *str);
+int			ft_strcmp(char *src, char *obj);
+int			ft_flag(char *str);
+long int	ft_atoli(char *nptr);
+int			ft_range(long int num);
+int			has_dup(int *arr, int count, int val);
+void		error_exit(int *arr);
+int			*input_check(int argc, char **argv, int *size);
 
 #endif
