@@ -6,19 +6,19 @@
 /*   By: chenhli <chenhli@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 12:59:39 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/12 17:12:24 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/12 17:16:00 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-int	find_min(t_stack *stack, int size)
+int	find_min(t_stack *stack)
 {
 	int (i) = 0;
 	int (stack_min) = INT_MAX;
 	int (trav) = 0;
 	t_node *(cur) = stack->top;
-	while (i < size)
+	while (cur)
 	{
 		if (cur->data < stack_min)
 		{
