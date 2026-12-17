@@ -1,44 +1,14 @@
-int *toindex(int *arr, int size)
-{
-    int (i) = 0;
-    int (k) = 1;
-    int (x) = 0;
-    int *(dex) = malloc(sizeof(int) *size);
-    if (!dex)
-        return(NULL);
-    while(i < size)
-    {
-        x = 0;
-        k = 0;
-        while (k < size)
-        {
-            if (arr[i] > arr[k])
-                x++;
-            k++;
-        }
-        dex[i] = x;
-        i++;
-    }
-    return (dex);
-}
-
-t_stack *build_a(int *arr, int size)
-{
-    int *dex;
-    t_stack *A;
-
-    int (i) = 0;
-    dex = toindex(arr, size);
-    if (!dex)
-        return (NULL);
-    A = malloc(sizeof(t_stack));
-    if(!A)
-        return(free(dex), NULL);
-    if (!set_stack2(A, arr, dex, size))
-        return(free(A),free(dex),NULL);
-    free(dex);
-    return (A);
-}
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_medium_algo.c                                   :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/15 16:58:29 by yuexu             #+#    #+#             */
+/*   Updated: 2026/12/15 17:33:39 by yuexu            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
 
 int chunk_nbr(int size)
 {
@@ -101,8 +71,8 @@ void medium(int *arr, int size)
 
     a = build_a(arr, size);
     b = malloc (sizeof(t_stack));
-    if(!b)
-        return(free_stack(a),free(a),NULL);
+    if(!a || !b)
+        return(free_stack(a),free(a),free(b));
     init_stack(b);
     int (chunk) = chunk_nbr(size);
     push(a, b, chunk);
@@ -121,4 +91,5 @@ void medium(int *arr, int size)
         }
         push_sec_top_fir(b, a);
     }
+    return(free_stack(a),free(a),free(b));
 }

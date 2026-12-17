@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_stack_helper2.c                                 :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/15 16:58:44 by yuexu             #+#    #+#             */
+/*   Updated: 2026/12/15 16:58:47 by yuexu            ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 t_stack *set_stack2(t_stack *stack, int *nbr, int *dex, int size)
 {
 	int (i) = 0;
@@ -25,4 +37,45 @@ t_node	*create_node2(int data, int index)
 	new_node->next = NULL;
 	new_node->prev = NULL;
 	return (new_node);
+}
+int *toindex(int *arr, int size)
+{
+    int (i) = 0;
+    int (k) = 1;
+    int (x) = 0;
+    int *(dex) = malloc(sizeof(int) *size);
+    if (!dex)
+        return(NULL);
+    while(i < size)
+    {
+        x = 0;
+        k = 0;
+        while (k < size)
+        {
+            if (arr[i] > arr[k])
+                x++;
+            k++;
+        }
+        dex[i] = x;
+        i++;
+    }
+    return (dex);
+}
+
+t_stack *build_a(int *arr, int size)
+{
+    int *dex;
+    t_stack *A;
+
+    int (i) = 0;
+    dex = toindex(arr, size);
+    if (!dex)
+        return (NULL);
+    A = malloc(sizeof(t_stack));
+    if(!A)
+        return(free(dex), NULL);
+    if (!set_stack2(A, arr, dex, size))
+        return(free(A),free(dex),NULL);
+    free(dex);
+    return (A);
 }
