@@ -6,7 +6,7 @@
 /*   By: chenhli <chenhli@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 12:59:39 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/12 17:16:00 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/18 19:37:26 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,17 +36,17 @@ void	how_to_rot(int n, t_stack *stack)
 	if (n <= stack->size / 2)
 	{
 		while (n-- > 0)
-			rot_stack(*stack);
+			op_ra(ctx, stack);
 	}
 	else
 	{
 		n = stack->size - n;
 		while (n-- > 0)
-			reverse_rot_stack(stack);
+			op_rra(ctx, stack);
 	}
 }
 
-t_stack	*select_sort(int *arr, int size)
+t_stack	*select_sort(int *arr, int size, t_ctx *ctx)
 {
 	int	n;
 
@@ -60,7 +60,7 @@ t_stack	*select_sort(int *arr, int size)
 		return (free(a), free(b), NULL);
 	while (a->size)
 	{
-		n = find_min(a, a->size);
+		n = find_min(a);
 		how_to_rot(n, a);
 		push_sec_top_fir(a, b);
 	}

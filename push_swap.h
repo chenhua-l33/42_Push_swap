@@ -6,7 +6,7 @@
 /*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:00:08 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/12 18:48:46 by yuexu            ###   ########.fr       */
+/*   Updated: 2026/12/18 17:27:43 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,27 @@
 
 /* ************************************************************************** */
 /*TYPEDEF*/
+typedef enum e_op
+{
+	OP_SA,
+	OP_SB,
+	OP_SS,
+	OP_PA,
+	OP_PB,
+	OP_RA,
+	OP_RB,
+	OP_RR,
+	OP_RRA,
+	OP_RRB,
+	OP_RRR
+}	t_op;
+
+typedef struct s_ctx
+{
+	int	bench;
+	int	count[11];
+}	t_ctx;
+
 typedef struct s_node
 {
 	int				data;
@@ -71,7 +92,7 @@ int			*input_check(int argc, char **argv, int *size);
 
 /* ************************************************************************** */
 /*ALGO*/
-int			find_min(t_stack *stack, int size);
+int			find_min(t_stack *stack);
 void		how_to_rot(int n, t_stack *stack);
 t_stack		*select_sort(int *arr, int size);
 
