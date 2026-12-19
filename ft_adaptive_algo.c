@@ -6,11 +6,11 @@
 /*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 16:59:33 by yuexu             #+#    #+#             */
-/*   Updated: 2026/12/17 16:56:07 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/19 16:50:10 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-/*int ft_adaptive(int *arr,int size)
+int ft_adaptive(int *arr,int size)
 {
     double i;
 
@@ -23,4 +23,4 @@
         chunk(arr, size);
     if (0.5 <= i)
         bidex
-}*/
+}

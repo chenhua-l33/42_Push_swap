@@ -6,13 +6,13 @@
 /*   By: chenhli <chenhli@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 12:58:53 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/18 19:18:52 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/19 19:47:19 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 
-double	ft_compute_disorder(int *arr, int size)
+int	ft_compute_disorder(int *arr, int size)
 {
 	int	j;
 
@@ -33,7 +33,7 @@ double	ft_compute_disorder(int *arr, int size)
 	}
 	if (total == 0)
 		return (0.0);
-	return ((double)mistakes / total);
+	return ((double) mistakes / total);
 }
 
 void	op_rrr(t_ctx *ctx, t_stack *a, t_stack *b)

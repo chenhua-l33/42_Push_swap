@@ -6,7 +6,7 @@
 /*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:00:08 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/18 17:27:43 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/19 20:30:18 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,9 +67,26 @@ void		rot_stack(t_stack *stack);
 void		reverse_rot_stack(t_stack *stack);
 
 /* ************************************************************************** */
+/*OPS*/
+void		op_ra(t_ctx *ctx, t_stack *a);
+void		op_rb(t_ctx *ctx, t_stack *b);
+void		op_rr(t_ctx *ctx, t_stack *a, t_stack *b);
+void		op_rra(t_ctx *ctx, t_stack *a);
+void		op_rrb(t_ctx *ctx, t_stack *b);
+void		op_sa(t_ctx *ctx, t_stack *a);
+void		op_sb(t_ctx *ctx, t_stack *b);
+void		op_ss(t_ctx *ctx, t_stack *a, t_stack *b);
+void		op_pa(t_ctx *ctx, t_stack *a, t_stack *b);
+void		op_pb(t_ctx *ctx, t_stack *a, t_stack *b);
+void		op_rrr(t_ctx *ctx, t_stack *a, t_stack *b);
+
+/* ************************************************************************** */
 /*STRING HELPER FUNCTIONS*/
 size_t		ft_strlen(const char *s);
+void		ft_putchar_fd(char c, int fd);
 void		ft_putstr_fd(char *s, int fd);
+void		ft_putnbr_fd(int n, int fd);
+void		ft_putperc_fd(double perc, int fd);
 
 /* ************************************************************************** */
 /*STACK HELPER OPERATIONS*/
