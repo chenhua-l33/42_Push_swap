@@ -31,7 +31,7 @@ int	find_min(t_stack *stack)
 	return (trav);
 }
 
-void	how_to_rot(int n, t_stack *stack)
+void	how_to_rot(int n, t_stack *stack, t_ctx *ctx)
 {
 	if (n <= stack->size / 2)
 	{

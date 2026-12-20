@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-int	ft_compute_disorder(int *arr, int size)
+double	ft_compute_disorder(int *arr, int size)
 {
 	int	j;
 
@@ -36,13 +36,6 @@ int	ft_compute_disorder(int *arr, int size)
 	return ((double) mistakes / total);
 }
 
-void	op_rrr(t_ctx *ctx, t_stack *a, t_stack *b)
-{
-	reverse_rot_stack(a);
-	reverse_rot_stack(b);
-	emit(ctx, OP_RRR);
-}
-
 void	emit(t_ctx *ctx, t_op op)
 {
 	static const char *(names[]) = {"sa", "sb", "ss", "pa", "pb",
@@ -50,5 +43,5 @@ void	emit(t_ctx *ctx, t_op op)
 	if (ctx && ctx->bench)
 		ctx->count[op]++;
 	ft_putstr_fd(names[op], 1);
-	ft_putchar_fd("\n", 1);
+	ft_putchar_fd('\n', 1);
 }

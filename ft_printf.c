@@ -6,7 +6,7 @@
 /*   By: chenhli <chenhli@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/27 14:20:18 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/19 16:41:58 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/20 12:33:23 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,6 @@ void	ft_format(char c, va_list *args, int fd)
 void	ft_printf(int fd, const char *format, ...)
 {
 	va_list	args;
-	int		prec;
 
 	size_t (i) = 0;
 	va_start(args, format);

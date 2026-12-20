@@ -6,7 +6,7 @@
 /*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:00:08 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/19 20:30:18 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/20 12:34:44 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,10 +16,11 @@
 /* ************************************************************************** */
 /*INCLUDES*/
 # include <unistd.h>
-# include <stdio.h>
 # include <stdlib.h>
 # include <stddef.h>
+# include <stdarg.h>
 # include <limits.h>
+# include <stdio.h>
 
 /* ************************************************************************** */
 /*TYPEDEF*/
@@ -68,6 +69,7 @@ void		reverse_rot_stack(t_stack *stack);
 
 /* ************************************************************************** */
 /*OPS*/
+void		emit(t_ctx *ctx, t_op op);
 void		op_ra(t_ctx *ctx, t_stack *a);
 void		op_rb(t_ctx *ctx, t_stack *b);
 void		op_rr(t_ctx *ctx, t_stack *a, t_stack *b);
@@ -87,30 +89,47 @@ void		ft_putchar_fd(char c, int fd);
 void		ft_putstr_fd(char *s, int fd);
 void		ft_putnbr_fd(int n, int fd);
 void		ft_putperc_fd(double perc, int fd);
+void		ft_format(char c, va_list *args, int fd);
+void		ft_printf(int fd, const char *format, ...);
 
 /* ************************************************************************** */
 /*STACK HELPER OPERATIONS*/
-t_node		*create_node(int data);
 void		init_stack(t_stack *stack);
 void		stack_add_back(t_stack *stack, t_node *now);
-void		set_stack(t_stack *stack, int *nbr, int size);
 void		free_stack(t_stack *stack);
+int			*toindex(int *arr, int size);
+t_node		*create_node(int data);
+t_node		*create_node2(int data, int index);
+t_stack		*build_a(int *arr, int size);
+t_stack		*set_stack(t_stack *stack, int *nbr, int size);
+t_stack		*set_stack2(t_stack *stack, int *nbr, int *dex, int size);
 
 /* ************************************************************************** */
 /*INPUT PARSING*/
-int			ft_number(char *str);
-int			ft_strcmp(char *src, char *obj);
 int			ft_flag(char *str);
-long int	ft_atoli(char *nptr);
+int			ft_number(char *str);
 int			ft_range(long int num);
+int			ft_strcmp(char *src, char *obj);
 int			has_dup(int *arr, int count, int val);
-void		error_exit(int *arr);
 int			*input_check(int argc, char **argv, int *size);
+long int	ft_atoli(char *nptr);
+void		error_exit(int *arr);
 
 /* ************************************************************************** */
 /*ALGO*/
 int			find_min(t_stack *stack);
-void		how_to_rot(int n, t_stack *stack);
-t_stack		*select_sort(int *arr, int size);
+void		how_to_rot(int n, t_stack *stack, t_ctx *ctx);
+t_stack		*select_sort(int *arr, int size, t_ctx *ctx);
+int			chunk_nbr(int size);
+int			find_max(t_stack *b);
+void		push(t_stack *a, t_stack *b, int chunk);
+void		medium(int *arr, int size);
+int			ft_getmaxbin(int size);
+void		complex(int *arr, int size);
+
+/* ************************************************************************** */
+/*BENCHMARK*/
+double		ft_compute_disorder(int *arr, int size);
+void		emit(t_ctx *ctx, t_op op);
 
 #endif

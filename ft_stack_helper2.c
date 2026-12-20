@@ -71,15 +71,14 @@ t_stack	*build_a(int *arr, int size)
 	int		*dex;
 	t_stack	*stack;
 
-	int (i) = 0;
 	dex = toindex(arr, size);
 	if (!dex)
 		return (NULL);
 	stack = malloc(sizeof(t_stack));
-	if (!A)
+	if (!stack)
 		return (free(dex), NULL);
 	if (!set_stack2(stack, arr, dex, size))
 		return (free(stack), free(dex), NULL);
 	free(dex);
-	return (A);
+	return (stack);
 }

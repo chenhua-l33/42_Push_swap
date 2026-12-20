@@ -51,12 +51,12 @@ void	ft_putnbr_fd(int n, int fd)
 
 void	ft_putperc_fd(double perc, int fd)
 {
-	int (form) = int((double) perc * 10000.0 + 0.5);
+	int (form) = (int)((double) perc * 10000.0 + 0.5);
 	int (whole) = form / 100;
 	int (frac) = form % 100;
 	ft_putnbr_fd(whole, fd);
 	write(fd, ".", 1);
 	if (frac < 10)
 		write(fd, "0", 1);
-	ft_putnbr_fd((frac, fd);
+	ft_putnbr_fd(frac, fd);
 }

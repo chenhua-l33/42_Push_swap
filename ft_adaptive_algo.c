@@ -10,6 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "push_swap.h"
+
 int ft_adaptive(int *arr,int size)
 {
     double i;
