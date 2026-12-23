@@ -6,7 +6,7 @@
 /*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:00:08 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/20 12:34:44 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/23 15:54:24 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -130,16 +130,19 @@ void		error_exit(int *arr);
 /*ALGO*/
 int			find_min(t_stack *stack);
 void		how_to_rot(int n, t_stack *stack, t_ctx *ctx);
-t_stack		*select_sort(int *arr, int size, t_ctx *ctx);
+void		select_sort(int *arr, int size, t_ctx *ctx);
 int			chunk_nbr(int size);
 int			find_max(t_stack *b);
 void		push(t_stack *a, t_stack *b, int chunk, t_ctx *ctx);
-void		medium(int *arr, int size, t_ctx *ctx);
+void		medium_sort(int *arr, int size, t_ctx *ctx);
 int			ft_getmaxbin(int size);
-void		complex(int *arr, int size, t_ctx *ctx);
+void		complex_sort(int *arr, int size, t_ctx *ctx);
+void		adaptive_sort(int *arr, int size, t_ctx *ctx);
 
 /* ************************************************************************** */
 /*BENCHMARK*/
+char		*strat_name(t_strat s);
+char		*strat_class(t_strat s);
 double		ft_compute_disorder(int *arr, int size);
 void		emit(t_ctx *ctx, t_op op);
 void		print_bench(t_ctx *ctx);

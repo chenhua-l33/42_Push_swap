@@ -22,14 +22,14 @@ SRCS += ft_ops.c
 SRCS += ft_ops2.c
 SRCS += ft_ops3.c
 SRCS += ft_bench.c
-SRCS += ft_simple_algo.c
-SRCS += ft_medium_algo.c
-SRCS += ft_complex_algo.c
-SRCS += ft_adaptive_algo.c
-SRCS += ft_bench_helper.c
-SRCS += ft_str_helper.c
-SRCS += ft_stack_helper.c
-SRCS += ft_stack_helper2.c
+SRCS += ft_algo_simple.c
+SRCS += ft_algo_medium.c
+SRCS += ft_algo_complex.c
+SRCS += ft_algo_adaptive.c
+SRCS += ft_helper_bench.c
+SRCS += ft_helper_str.c
+SRCS += ft_helper_stack.c
+SRCS += ft_helper_stack2.c
 SRCS += main.c
 
 # **************************************************************************** #

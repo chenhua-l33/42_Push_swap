@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_medium_algo.c                                   :+:      :+:    :+:   */
+/*   ft_algo_medium.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 16:58:29 by yuexu             #+#    #+#             */
-/*   Updated: 2026/12/17 17:13:31 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/23 16:04:57 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ void	push(t_stack *a, t_stack *b, int chunk, t_ctx *ctx)
 	}
 }
 
-void	medium(int *arr, int size)
+void	medium_sort(int *arr, int size, t_ctx *ctx)
 {
 	int		j;
 
@@ -89,7 +89,7 @@ void	medium(int *arr, int size)
 			while (j++ < b->size)
 				op_rrb(ctx, b);
 		}
-		op_pa(ctx, a, b)
+		op_pa(ctx, a, b);
 	}
 	return (free_stack(a), free(a), free(b));
 }

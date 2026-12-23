@@ -6,7 +6,7 @@
 /*   By: chenhli <chenhli@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/23 13:15:25 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/23 13:15:35 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/23 15:56:53 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,5 +26,7 @@ int	ft_parse_flag(char *str, t_ctx *ctx)
 		ctx->strat = ST_MEDIUM;
 	else
 		return (0);
+	if (ctx->strat != ST_ADAPTIVE)
+		ctx->used = ctx->strat;
 	return (1);
 }

@@ -46,18 +46,18 @@ void	how_to_rot(int n, t_stack *stack, t_ctx *ctx)
 	}
 }
 
-t_stack	*select_sort(int *arr, int size, t_ctx *ctx)
+void	select_sort(int *arr, int size, t_ctx *ctx)
 {
 	int	n;
 
 	t_stack *(a) = malloc(sizeof(t_stack));
 	t_stack *(b) = malloc(sizeof(t_stack));
 	if (!a || !b)
-		return (free(a), free(b), NULL);
+		return (free(a), free(b));
 	init_stack(a);
 	init_stack(b);
 	if (!set_stack(a, arr, size))
-		return (free(a), free(b), NULL);
+		return (free(a), free(b));
 	while (a->size)
 	{
 		n = find_min(a);
@@ -66,5 +66,5 @@ t_stack	*select_sort(int *arr, int size, t_ctx *ctx)
 	}
 	while (b->size)
 		op_pa(ctx, a, b);
-	return (free(b), a);
+	return (free_stack(a), free(a), free(b));
 }

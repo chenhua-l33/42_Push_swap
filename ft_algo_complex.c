@@ -24,7 +24,7 @@ int	ft_getmaxbin(int size)
 	return (bit);
 }
 
-void	complex(int *arr, int size, t_ctx *ctx)
+void	complex_sort(int *arr, int size, t_ctx *ctx)
 {
 	t_stack *(a) = build_a(arr, size);
 	t_stack *(b) = malloc(sizeof(t_stack));
