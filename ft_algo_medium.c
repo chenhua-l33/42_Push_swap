@@ -6,7 +6,7 @@
 /*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/15 16:58:29 by yuexu             #+#    #+#             */
-/*   Updated: 2026/12/23 16:04:57 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/23 17:11:50 by yuexu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,7 @@ void	medium_sort(int *arr, int size, t_ctx *ctx)
 		return (free_stack(a), free(a), free(b));
 	init_stack(b);
 	int (chunk) = chunk_nbr(size);
-	push(a, b, chunk);
+	push(a, b, chunk, ctx);
 	while (b->size > 0)
 	{
 		j = find_max(b);

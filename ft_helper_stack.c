@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_stack_helper.c                                  :+:      :+:    :+:   */
+/*   ft_helper_stack.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 14:41:06 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/17 16:55:09 by chenhli          ###   ########.fr       */
+/*   Created: 2026/12/01 14:41:06 by yuexu             #+#    #+#             */
+/*   Updated: 2026/12/23 17:05:27 by yuexu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ t_node	*create_node(int data)
 	if (!new_node)
 		return (NULL);
 	new_node->data = data;
+	new_node->index = 0;
 	new_node->next = NULL;
 	new_node->prev = NULL;
 	return (new_node);
