@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_input_parse2.c                                  :+:      :+:    :+:   */
+/*   ft_parse_input.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: chenhli <chenhli@learner.42.tech>          +#+  +:+       +#+        */
+/*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:50:29 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/18 14:54:21 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/23 17:34:21 by yuexu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ int	*input_check(int argc, char **argv, int *size, t_ctx *ctx)
 
 	int (i) = 1;
 	int (j) = 0;
-	while (i < argc && ft_parse_flag(argv[i]))
+	while (i < argc && ft_parse_flag(argv[i], ctx))
 		i++;
 	if (i >= argc)
 		return (*size = 0, NULL);

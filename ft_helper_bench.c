@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_bench.c                                         :+:      :+:    :+:   */
+/*   ft_helper_bench.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: chenhli <chenhli@learner.42.tech>          +#+  +:+       +#+        */
+/*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 12:58:53 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/19 19:47:19 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/23 17:37:37 by yuexu            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,7 +73,7 @@ double	ft_compute_disorder(int *arr, int size)
 
 void	emit(t_ctx *ctx, t_op op)
 {
-	static const char *(names[]) = {"sa", "sb", "ss", "pa", "pb",
+	static char *(names[]) = {"sa", "sb", "ss", "pa", "pb",
 		"ra", "rb", "rr", "rra", "rrb", "rrr"};
 	if (ctx && ctx->bench)
 		ctx->count[op]++;

@@ -3,10 +3,10 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: chenhli <chenhli@learner.42.tech>          +#+  +:+       +#+         #
+#    By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/27 14:15:53 by chenhli           #+#    #+#              #
-#    Updated: 2026/12/20 14:12:38 by chenhli          ###   ########.fr        #
+#    Updated: 2026/12/23 17:41:57 by yuexu            ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -21,13 +21,13 @@ SRCS += ft_ops_primitive.c
 SRCS += ft_ops.c
 SRCS += ft_ops2.c
 SRCS += ft_ops3.c
-SRCS += ft_bench.c
 SRCS += ft_algo_simple.c
 SRCS += ft_algo_medium.c
 SRCS += ft_algo_complex.c
 SRCS += ft_algo_adaptive.c
 SRCS += ft_helper_bench.c
 SRCS += ft_helper_str.c
+SRCS += ft_helper_strat.c
 SRCS += ft_helper_stack.c
 SRCS += ft_helper_stack2.c
 SRCS += main.c
