@@ -24,6 +24,8 @@
 
 /* ************************************************************************** */
 /*TYPEDEF*/
+typedef enum e_strat { ST_ADAPTIVE, ST_SIMPLE, ST_MEDIUM, ST_COMPLEX } t_strat;
+
 typedef enum e_op
 {
 	OP_SA,
@@ -41,8 +43,11 @@ typedef enum e_op
 
 typedef struct s_ctx
 {
-	int	bench;
-	int	count[11];
+	int		bench;
+	t_strat	strat;       /* chosen by flag */
+	t_strat	used;        /* what actually ran (matters for adaptive) */
+	double	disorder;
+	int		count[11];
 }	t_ctx;
 
 typedef struct s_node
@@ -108,7 +113,7 @@ t_stack		*set_stack2(t_stack *stack, int *nbr, int *dex, int size);
 /*INPUT PARSING*/
 int			ft_flag(char *str);
 int			ft_number(char *str);
-int			ft_range(long int num);
+int			ft_in_range(long int num);
 int			ft_strcmp(char *src, char *obj);
 int			has_dup(int *arr, int count, int val);
 int			*input_check(int argc, char **argv, int *size);

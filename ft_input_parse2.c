@@ -50,8 +50,8 @@ int	*input_check(int argc, char **argv, int *size)
 		if (!ft_number(argv[i]))
 			error_exit(arr);
 		val = ft_atoli(argv[i++]);
-		if (ft_range(val) && !has_dup(arr, j, (int) val))
-			err_exit(arr);
+		if (!ft_in_range(val) || has_dup(arr, j, (int) val))
+			error_exit(arr);
 		arr[j++] = (int) val;
 	}
 	return (*size = j, arr);

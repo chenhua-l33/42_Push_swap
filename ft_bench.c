@@ -33,7 +33,7 @@ double	ft_compute_disorder(int *arr, int size)
 	}
 	if (total == 0)
 		return (0.0);
-	return ((double) mistakes / total);
+	return ((double) mistakes / (double) total);
 }
 
 void	emit(t_ctx *ctx, t_op op)

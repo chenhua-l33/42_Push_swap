@@ -30,7 +30,7 @@ int	ft_number(char *str)
 	return (1);
 }
 
-int	ft_strcmp(char *src, char *obj)
+int	ft_streq(char *src, char *obj)
 {
 	int (i) = 0;
 	while (src[i] && src[i] == obj[i])
@@ -42,17 +42,17 @@ int	ft_strcmp(char *src, char *obj)
 	return (0);
 }
 
-int	ft_flag(char *str)
+t_strat	ft_flag(char *str)
 {
-	if (ft_strcmp(str, "--adaptive"))
-		return (1);
-	if (ft_strcmp(str, "--simple"))
-		return (1);
-	if (ft_strcmp(str, "--complex"))
-		return (1);
-	if (ft_strcmp(str, "--medium"))
-		return (1);
-	if (ft_strcmp(str, "--bench"))
+	if (ft_streq(str, "--adaptive"))
+		return (ST_ADAPTIVE);
+	if (ft_streq(str, "--simple"))
+		return (ST_SIMPLE);
+	if (ft_streq(str, "--complex"))
+		return (ST_COMPLEX);
+	if (ft_streq(str, "--medium"))
+		return (ST_MEDIUM);
+	if (ft_streq(str, "--bench"))
 		return (1);
 	return (0);
 }
@@ -76,7 +76,7 @@ long int	ft_atoli(char *nptr)
 	return (result * p);
 }
 
-int	ft_range(long int num)
+int	ft_in_range(long int num)
 {
 	if (num > INT_MAX || num < INT_MIN)
 		return (0);

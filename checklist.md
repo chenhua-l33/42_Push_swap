@@ -1,6 +1,5 @@
 
 ## 1. `push_swap.h`
-- [ ] Fix mismatches:
 - [ ] Extend `t_ctx` with what bench needs: the disorder (double), the strategy selected by flag, and the name and complexity strings (or an enum you map to strings).
 - [ ] Make sure `t_ctx` is declared before any prototype that uses it.
 
@@ -10,8 +9,6 @@
 - [ ] Check there is no relink: run `make` twice and the second run should say nothing to do.
 
 ## 3. Output layer (`ft_bench.c`, `ft_ops*.c`)
-- [ ] Move `op_rrr` into `ft_ops2.c` or `ft_ops.c` so the op files stay together. Check the 5-functions-per-file limit when you do.
-- [ ] `ft_compute_disorder`: change the return type to `double`. `return (0.0)` then makes sense.
 - [ ] Think about whether `emit` should count ops always or only when `bench` is set. Pick one and keep it consistent.
 
 ## 4. String and printf helpers
@@ -20,13 +17,12 @@
 
 ## 5. Parsing (`ft_input_parse*.c`)
 - [ ] In `ft_atoli`: stop or flag overflow inside the loop. A long digit string must not wrap into the int range.
-- [ ] In `input_check`: invert the condition (error when out of range **or** duplicate), and fix `err_exit` → `error_exit`.
 - [ ] Rename `ft_strcmp` to something that doesn't invert the usual meaning (e.g. `ft_streq`).
 - [ ] Decide how flags are recorded. Either `ft_flag` fills `ctx`, or you write a separate `parse_flags(argc, argv, ctx)`.
 - [ ] Decide and write down: conflicting flags, flags after numbers, single quoted argument.
 
 ## 6. Helpers
-- [ ] `ft_adaptive_algo.c`, `ft_medium_algo.c`, `ft_complex_algo.c`: add `#include "push_swap.h"`. For now stub the strategy bodies so the project builds. Remove the `0. 2 <= i < 0.5` chain and the `bidex` placeholder. Use plain `if` / `else if`.
+- [ ] For now stub the strategy bodies so the project builds. Remove the `0. 2 <= i < 0.5` chain and the `bidex` placeholder. Use plain `if` / `else if`.
 
 ## 7. `main.c` skeleton
 - [ ] Zero-initialize `ctx`.
