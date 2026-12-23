@@ -39,7 +39,7 @@ void	ft_printf(int fd, const char *format, ...)
 			else
 			{
 				ft_putperc_fd(va_arg(args, double), fd);
-				i += 3;
+				i += 2;
 			}
 		}
 		i++;
