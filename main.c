@@ -6,7 +6,7 @@
 /*   By: chenhli <chenhli@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 20:30:47 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/23 16:04:41 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/23 18:15:11 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ void	init_ctx(t_ctx *ctx)
 		ctx->count[i++] = 0;
 }
 
-int main(int argc, char *argv[])
+int	main(int argc, char *argv[])
 {
 	t_ctx	ctx;
 

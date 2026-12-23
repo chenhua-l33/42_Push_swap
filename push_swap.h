@@ -6,7 +6,7 @@
 /*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 14:00:08 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/23 15:54:24 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/23 18:13:45 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,8 +50,8 @@ typedef enum e_op
 typedef struct s_ctx
 {
 	int		bench;
-	t_strat	strat;       /* chosen by flag */
-	t_strat	used;        /* what actually ran (matters for adaptive) */
+	t_strat	strat;
+	t_strat	used;
 	double	disorder;
 	int		count[11];
 }	t_ctx;

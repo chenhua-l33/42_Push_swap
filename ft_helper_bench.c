@@ -6,7 +6,7 @@
 /*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 12:58:53 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/23 17:37:37 by yuexu            ###   ########.fr       */
+/*   Updated: 2026/12/23 18:14:57 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,8 +73,9 @@ double	ft_compute_disorder(int *arr, int size)
 
 void	emit(t_ctx *ctx, t_op op)
 {
-	static char *(names[]) = {"sa", "sb", "ss", "pa", "pb",
+	static	char *(names[]) = {"sa", "sb", "ss", "pa", "pb",
 		"ra", "rb", "rr", "rra", "rrb", "rrr"};
+
 	if (ctx && ctx->bench)
 		ctx->count[op]++;
 	ft_putstr_fd(names[op], 1);
@@ -90,7 +91,7 @@ void	print_bench(t_ctx *ctx)
 	while (i < 11)
 	{
 		total += ctx->count[i];
-		i++;		
+		i++;
 	}
 	ft_printf(2, "[bench] disorder: %.2f%%\n", ctx->disorder);
 	ft_printf(2, "[bench] strategy: %s / %s\n", strat_name(ctx->strat),
