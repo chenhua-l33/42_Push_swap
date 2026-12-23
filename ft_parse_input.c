@@ -31,14 +31,14 @@ void	error_exit(int *arr)
 	exit(1);
 }
 
-int	*input_check(int argc, char **argv, int *size)
+int	*input_check(int argc, char **argv, int *size, t_ctx *ctx)
 {
 	int			*arr;
 	long int	val;
 
 	int (i) = 1;
 	int (j) = 0;
-	while (i < argc && ft_flag(argv[i]))
+	while (i < argc && ft_parse_flag(argv[i]))
 		i++;
 	if (i >= argc)
 		return (*size = 0, NULL);

@@ -61,10 +61,10 @@ t_stack	*select_sort(int *arr, int size, t_ctx *ctx)
 	while (a->size)
 	{
 		n = find_min(a);
-		how_to_rot(n, a);
-		push_sec_top_fir(a, b);
+		how_to_rot(n, a, ctx);
+		op_pb(ctx, a, b);
 	}
 	while (b->size)
-		push_sec_top_fir(b, a);
+		op_pa(ctx, a, b);
 	return (free(b), a);
 }

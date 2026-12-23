@@ -24,7 +24,13 @@
 
 /* ************************************************************************** */
 /*TYPEDEF*/
-typedef enum e_strat { ST_ADAPTIVE, ST_SIMPLE, ST_MEDIUM, ST_COMPLEX } t_strat;
+typedef enum e_strat
+{
+	ST_ADAPTIVE,
+	ST_SIMPLE,
+	ST_MEDIUM,
+	ST_COMPLEX
+}	t_strat;
 
 typedef enum e_op
 {
@@ -111,12 +117,12 @@ t_stack		*set_stack2(t_stack *stack, int *nbr, int *dex, int size);
 
 /* ************************************************************************** */
 /*INPUT PARSING*/
-int			ft_flag(char *str);
 int			ft_number(char *str);
 int			ft_in_range(long int num);
-int			ft_strcmp(char *src, char *obj);
+int			ft_streq(char *src, char *obj);
+int			ft_parse_flag(char *str, t_ctx *ctx);
 int			has_dup(int *arr, int count, int val);
-int			*input_check(int argc, char **argv, int *size);
+int			*input_check(int argc, char **argv, int *size, t_ctx *ctx);
 long int	ft_atoli(char *nptr);
 void		error_exit(int *arr);
 
@@ -127,14 +133,15 @@ void		how_to_rot(int n, t_stack *stack, t_ctx *ctx);
 t_stack		*select_sort(int *arr, int size, t_ctx *ctx);
 int			chunk_nbr(int size);
 int			find_max(t_stack *b);
-void		push(t_stack *a, t_stack *b, int chunk);
-void		medium(int *arr, int size);
+void		push(t_stack *a, t_stack *b, int chunk, t_ctx *ctx);
+void		medium(int *arr, int size, t_ctx *ctx);
 int			ft_getmaxbin(int size);
-void		complex(int *arr, int size);
+void		complex(int *arr, int size, t_ctx *ctx);
 
 /* ************************************************************************** */
 /*BENCHMARK*/
 double		ft_compute_disorder(int *arr, int size);
 void		emit(t_ctx *ctx, t_op op);
+void		print_bench(t_ctx *ctx);
 
 #endif

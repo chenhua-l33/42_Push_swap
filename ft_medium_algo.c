@@ -42,7 +42,7 @@ int	find_max(t_stack *b)
 	return (j);
 }
 
-void	push(t_stack *a, t_stack *b, int chunk)
+void	push(t_stack *a, t_stack *b, int chunk, t_ctx *ctx)
 {
 	int (i) = 0;
 	if (!a || !chunk)
@@ -51,17 +51,17 @@ void	push(t_stack *a, t_stack *b, int chunk)
 	{
 		if (a->top->index <= i)
 		{
-			push_sec_top_fir(a, b);
-			rot_stack(b);
+			op_pb(ctx, a, b);
+			op_rb(ctx, b);
 			i++;
 		}
 		else if (a->top->index <= i + chunk)
 		{
-			push_sec_top_fir(a, b);
+			op_pb(ctx, a, b);
 			i++;
 		}
 		else
-			rot_stack(a);
+			op_ra(ctx, a);
 	}
 }
 
@@ -82,14 +82,14 @@ void	medium(int *arr, int size)
 		if (j < b->size / 2)
 		{
 			while (j-- > 0)
-				rot_stack(b);
+				op_rb(ctx, b);
 		}
 		else
 		{
 			while (j++ < b->size)
-				reverse_rot_stack(b);
+				op_rrb(ctx, b);
 		}
-		push_sec_top_fir(b, a);
+		op_pa(ctx, a, b)
 	}
 	return (free_stack(a), free(a), free(b));
 }

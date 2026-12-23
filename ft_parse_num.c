@@ -42,38 +42,25 @@ int	ft_streq(char *src, char *obj)
 	return (0);
 }
 
-t_strat	ft_flag(char *str)
-{
-	if (ft_streq(str, "--adaptive"))
-		return (ST_ADAPTIVE);
-	if (ft_streq(str, "--simple"))
-		return (ST_SIMPLE);
-	if (ft_streq(str, "--complex"))
-		return (ST_COMPLEX);
-	if (ft_streq(str, "--medium"))
-		return (ST_MEDIUM);
-	if (ft_streq(str, "--bench"))
-		return (1);
-	return (0);
-}
-
 long int	ft_atoli(char *nptr)
 {
 	int (i) = 0;
-	int (p) = 1;
+	int (sign) = 1;
 	long int (result) = 0;
 	if (nptr[i] == '-' || nptr[i] == '+')
 	{
 		if (nptr[i] == '-')
-			p = -p;
+			sign = -1;
 		i++;
 	}
 	while (nptr[i])
 	{
 		result = result * 10 + (nptr[i] - '0');
+		if (result * sign > INT_MAX || result * sign < INT_MIN)
+			return ((long)INT_MAX + 1);
 		i++;
 	}
-	return (result * p);
+	return (result * sign);
 }
 
 int	ft_in_range(long int num)

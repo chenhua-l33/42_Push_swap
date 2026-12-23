@@ -12,11 +12,9 @@
 
 #include "push_swap.h"
 
-int ft_adaptive(int *arr,int size)
+int ft_adaptive(int *arr, int size)
 {
-    double i;
-
-    i = ft_compute_disorder(arr, size);
+    double (disorder) = ft_compute_disorder(arr, size);
     if (i == 0)
         return (0);
     if (i < 0.2)

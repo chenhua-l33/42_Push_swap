@@ -24,7 +24,7 @@ int	ft_getmaxbin(int size)
 	return (bit);
 }
 
-void	complex(int *arr, int size)
+void	complex(int *arr, int size, t_ctx *ctx)
 {
 	t_stack *(a) = build_a(arr, size);
 	t_stack *(b) = malloc(sizeof(t_stack));
@@ -40,12 +40,12 @@ void	complex(int *arr, int size)
 		while (i++ < size)
 		{
 			if ((a->top->index / power) % 2 == 0)
-				push_sec_top_fir(a, b);
+				op_pb(ctx, a, b);
 			else
-				rot_stack(a);
+				op_ra(ctx, a);
 		}
 		while (b->size > 0)
-			push_sec_top_fir(b, a);
+			op_pa(ctx, a, b);
 		power *= 2;
 		nowbit++;
 	}
