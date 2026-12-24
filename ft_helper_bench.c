@@ -6,7 +6,7 @@
 /*   By: yuexu <yuexu@student.42.fr>                +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 12:58:53 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/23 18:14:57 by chenhli          ###   ########.fr       */
+/*   Updated: 2026/12/24 21:38:46 by ames             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ void	ft_printf(int fd, const char *format, ...)
 			else
 			{
 				ft_putperc_fd(va_arg(args, double), fd);
-				i += 2;
+				i += 3;
 			}
 		}
 		i++;
