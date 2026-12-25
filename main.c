@@ -6,7 +6,7 @@
 /*   By: chenhli <chenhli@learner.42.tech>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 20:30:47 by chenhli           #+#    #+#             */
-/*   Updated: 2026/12/24 21:41:58 by ames             ###   ########.fr       */
+/*   Updated: 2026/12/25 14:20:13 by chenhli          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,8 +32,8 @@ int	main(int argc, char *argv[])
 	int *(arr) = input_check(argc, argv, &size, &ctx);
 	if (!arr)
 		return (0);
-    double (disorder) = ft_compute_disorder(arr, size);
-    ctx.disorder = disorder;
+	double (disorder) = ft_compute_disorder(arr, size);
+	ctx.disorder = disorder;
 	if (ctx.used == ST_ADAPTIVE)
 		adaptive_sort(arr, size, &ctx);
 	else if (ctx.used == ST_SIMPLE)
